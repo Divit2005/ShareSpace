@@ -3,9 +3,9 @@ package project.ShareSpace.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import project.ShareSpace.dto.AuthResponse;
 import project.ShareSpace.dto.LoginRequest;
 import project.ShareSpace.dto.RegisterRequest;
-import project.ShareSpace.dto.UserResponse;
 import project.ShareSpace.entity.College;
 import project.ShareSpace.entity.User;
 import project.ShareSpace.repository.CollegeRepository;
@@ -18,8 +18,9 @@ public class AuthService {
     private final UserRepository userRepository;
     private final CollegeRepository collegeRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
-    public UserResponse register(RegisterRequest request) {
+    public AuthResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new IllegalArgumentException("Email is already registered");
         }
@@ -37,10 +38,11 @@ public class AuthService {
                 .build();
 
         User saved = userRepository.save(user);
-        return UserService.toResponse(saved);
+
+        return createAuthResponse(saved);
     }
 
-    public UserResponse login(LoginRequest request) {
+    public AuthResponse login(LoginRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid email or password"));
 
@@ -48,6 +50,15 @@ public class AuthService {
             throw new IllegalArgumentException("Invalid email or password");
         }
 
-        return UserService.toResponse(user);
+        return createAuthResponse(user);
+    }
+
+    private AuthResponse createAuthResponse(User user) {
+        return new AuthResponse(
+                jwtService.createAccessToken(user.getId()),
+                "Bearer",
+                jwtService.getAccessTokenTtlMs(),
+                UserService.toResponse(user)
+        );
     }
 }

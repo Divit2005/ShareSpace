@@ -10,9 +10,32 @@ const axiosClient = axios.create({
   timeout: 15000,
 });
 
+axiosClient.interceptors.request.use((config) => {
+  try {
+    const saved = localStorage.getItem('sharespace_user');
+    const user = saved ? JSON.parse(saved) : null;
+    if (user?.token) {
+      config.headers.Authorization = `Bearer ${user.token}`;
+    }
+  } catch {
+    // ignore malformed localStorage
+  }
+  return config;
+});
+
 axiosClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    const status = error.response?.status;
+    const isAuthEndpoint = error.config?.url?.includes('/auth/');
+
+    if ((status === 401 || status === 403) && !isAuthEndpoint) {
+      localStorage.removeItem('sharespace_user');
+      if (window.location.pathname !== '/login' && window.location.pathname !== '/register') {
+        window.location.href = '/login';
+      }
+    }
+
     let message = 'Something went wrong. Please try again.';
 
     if (error.response?.data) {
@@ -29,6 +52,8 @@ axiosClient.interceptors.response.use(
           message = values.join(' • ');
         }
       }
+    } else if (status === 401 || status === 403) {
+      message = 'Your session has expired. Please log in again.';
     } else if (error.request) {
       message = import.meta.env.DEV
         ? 'Cannot reach server. Make sure the backend is running on http://localhost:8080.'
@@ -38,7 +63,7 @@ axiosClient.interceptors.response.use(
     }
 
     const normalizedError = new Error(message);
-    normalizedError.status = error.response?.status;
+    normalizedError.status = status;
     return Promise.reject(normalizedError);
   }
 );

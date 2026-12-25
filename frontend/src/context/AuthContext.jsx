@@ -4,13 +4,22 @@ const STORAGE_KEY = 'sharespace_user';
 
 const AuthContext = createContext(null);
 
-function normalizeUser(raw) {
+function normalizeAuthData(raw) {
   if (!raw) return null;
-  const userId = raw.userId ?? raw.id;
+
+  // Support AuthResponse shape { accessToken, tokenType, expiresIn, user }
+  // as well as a previously stored flat user object.
+  const userObj = raw.user ? raw.user : raw;
+  const userId = userObj.userId ?? userObj.id;
+  const token = raw.accessToken ?? raw.token ?? userObj.token ?? null;
+
+  if (!userId) return null;
+
   return {
-    ...raw,
+    ...userObj,
     id: userId,
     userId,
+    token,
   };
 }
 
@@ -18,22 +27,30 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? normalizeUser(JSON.parse(saved)) : null;
+      return saved ? normalizeAuthData(JSON.parse(saved)) : null;
     } catch {
       return null;
     }
   });
 
-  const login = (userData) => {
-    const normalized = normalizeUser(userData);
+  const login = (authResponse) => {
+    const normalized = normalizeAuthData(authResponse);
     setUser(normalized);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    if (normalized) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    }
   };
 
   const updateUser = (updatedData) => {
     setUser((prev) => {
-      const merged = normalizeUser({ ...(prev || {}), ...updatedData });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      const merged = normalizeAuthData({
+        ...(prev || {}),
+        ...updatedData,
+        token: prev?.token ?? updatedData?.token ?? null,
+      });
+      if (merged) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      }
       return merged;
     });
   };
@@ -44,7 +61,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, updateUser, logout }}>
+    <AuthContext.Provider value={{ user, token: user?.token ?? null, login, updateUser, logout }}>
       {children}
     </AuthContext.Provider>
   );

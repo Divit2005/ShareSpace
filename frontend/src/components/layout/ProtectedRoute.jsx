@@ -5,7 +5,7 @@ import Sidebar from './Sidebar';
 export default function ProtectedRoute({ children }) {
   const { user } = useAuth();
 
-  if (!user?.userId) {
+  if (!user?.userId || !user?.token) {
     return <Navigate to="/login" replace />;
   }
 
