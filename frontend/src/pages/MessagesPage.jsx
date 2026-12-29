@@ -6,7 +6,9 @@ import { useAuth } from '../context/AuthContext';
 
 function formatTime(iso) {
   if (!iso) return '';
-  const date = new Date(iso);
+  // Treat timezone-less timestamps (LocalDateTime from backend) as UTC
+  const hasOffset = /([zZ]|[+-]\d{2}:\d{2})$/.test(iso);
+  const date = new Date(hasOffset ? iso : `${iso}Z`);
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 

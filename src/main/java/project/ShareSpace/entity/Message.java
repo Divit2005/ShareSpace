@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 @Entity
 @Table(name = "messages")
@@ -38,6 +39,6 @@ public class Message {
 
     @PrePersist
     protected void onCreate() {
-        this.sentAt = LocalDateTime.now();
+        this.sentAt = LocalDateTime.now(ZoneOffset.UTC);
     }
 }
