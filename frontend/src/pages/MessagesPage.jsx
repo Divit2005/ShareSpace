@@ -51,7 +51,7 @@ export default function MessagesPage() {
     fetchConversation(activeThread);
     const interval = setInterval(() => {
       fetchConversation(activeThread, true);
-    }, 5000);
+    }, 3000);
     return () => clearInterval(interval);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeThread?.itemId, activeThread?.otherUserId]);

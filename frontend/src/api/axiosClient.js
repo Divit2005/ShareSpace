@@ -29,7 +29,7 @@ axiosClient.interceptors.response.use(
     const status = error.response?.status;
     const isAuthEndpoint = error.config?.url?.includes('/auth/');
 
-    if ((status === 401 || status === 403) && !isAuthEndpoint) {
+    if (status === 401 && !isAuthEndpoint) {
       localStorage.removeItem('sharespace_user');
       if (window.location.pathname !== '/login' && window.location.pathname !== '/register') {
         window.location.href = '/login';
