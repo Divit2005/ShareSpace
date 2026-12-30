@@ -13,11 +13,6 @@ const CATEGORY_LABELS = {
 export default function ItemCard({ item }) {
   const [imgError, setImgError] = useState(false);
 
-  const feeText =
-    item.lendingType === 'FREE'
-      ? 'Free'
-      : `₹${Number(item.price || 0).toFixed(0)} / week`;
-
   return (
     <Link
       to={`/items/${item.itemId}`}
@@ -59,13 +54,7 @@ export default function ItemCard({ item }) {
           <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
             {CATEGORY_LABELS[item.category] || item.category}
           </span>
-          <span
-            className={`text-sm font-bold ${
-              item.lendingType === 'FREE' ? 'text-emerald-700' : 'text-slate-900'
-            }`}
-          >
-            {feeText}
-          </span>
+          <span className="text-sm font-bold text-emerald-700">Free</span>
         </div>
       </div>
     </Link>

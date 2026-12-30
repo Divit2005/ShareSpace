@@ -30,8 +30,6 @@ public class ItemService {
             String itemName,
             Long ownerId,
             ItemCategory category,
-            LendingType lendingType,
-            BigDecimal price,
             ItemStatus status,
             MultipartFile image
     ) throws IOException {
@@ -40,16 +38,11 @@ public class ItemService {
         }
         User owner = userRepository.findById(ownerId)
                 .orElseThrow(() -> new IllegalArgumentException("Owner not found"));
-        if (lendingType == LendingType.PAID &&
-                (price == null || price.compareTo(BigDecimal.ZERO) <= 0)) {
-            throw new IllegalArgumentException("Price must be greater than 0 for paid items");
-        }
+
         Item item = Item.builder()
                 .itemName(itemName.trim())
                 .owner(owner)
                 .category(category)
-                .lendingType(lendingType)
-                .price(lendingType == LendingType.FREE ? BigDecimal.ZERO : price)
                 .status(status != null ? status : ItemStatus.AVAILABLE)
                 .build();
         if (image != null && !image.isEmpty()) {
@@ -93,8 +86,6 @@ public class ItemService {
         item.setItemName(request.getItemName());
         item.setItemPhoto(request.getItemPhoto());
         item.setCategory(request.getCategory());
-        item.setLendingType(request.getLendingType());
-        item.setPrice(request.getLendingType() == LendingType.FREE ? BigDecimal.ZERO : request.getPrice());
         if (request.getStatus() != null) {
             item.setStatus(request.getStatus());
         }
@@ -128,8 +119,6 @@ public class ItemService {
                 .ownerYearOfStudy(owner.getYearOfStudy())
                 .collegeId(owner.getCollege().getId())
                 .category(item.getCategory())
-                .lendingType(item.getLendingType())
-                .price(item.getPrice())
                 .status(item.getStatus())
                 .build();
     }

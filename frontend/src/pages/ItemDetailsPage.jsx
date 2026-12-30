@@ -113,10 +113,6 @@ export default function ItemDetailsPage() {
   }
 
   const isOwner = item.ownerId === user.userId;
-  const feeDisplay =
-    item.lendingType === 'FREE'
-      ? 'Free'
-      : `₹${Number(item.price || 0).toFixed(0)} / week`;
 
   return (
     <div className="space-y-6">
@@ -178,7 +174,7 @@ export default function ItemDetailsPage() {
               {item.itemName}
             </h1>
 
-            <p className="mt-2 text-xl font-bold text-emerald-700">{feeDisplay}</p>
+            <p className="mt-2 text-xl font-bold text-emerald-700">Free</p>
 
             {/* Lender Card */}
             <div className="mt-6 flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4">
@@ -266,7 +262,7 @@ export default function ItemDetailsPage() {
                 <p className="truncate text-sm font-semibold text-slate-900">{item.itemName}</p>
                 <p className="text-xs text-slate-500">Owner: {item.ownerName}</p>
               </div>
-              <span className="shrink-0 text-sm font-bold text-emerald-700">{feeDisplay}</span>
+              <span className="shrink-0 text-sm font-bold text-emerald-700">Free</span>
             </div>
 
             <form onSubmit={handleBorrowSubmit} className="mt-5 space-y-4">

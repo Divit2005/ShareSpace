@@ -20,7 +20,5 @@ public class ItemResponse {
     private Integer ownerYearOfStudy;
     private Long collegeId;
     private ItemCategory category;
-    private LendingType lendingType;
-    private BigDecimal price;
     private ItemStatus status;
 }

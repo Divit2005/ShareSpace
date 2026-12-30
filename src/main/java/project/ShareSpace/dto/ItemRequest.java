@@ -23,10 +23,5 @@ public class ItemRequest {
     @NotNull(message = "Category is required")
     private ItemCategory category;
 
-    @NotNull(message = "Lending type is required")
-    private LendingType lendingType;
-
-    private BigDecimal price;
-
     private ItemStatus status;
 }

@@ -112,7 +112,7 @@ export default function LandingPage() {
                 <p className="mt-3 text-sm font-bold text-slate-900">Senior Textbooks</p>
                 <p className="mt-1 text-xs text-slate-500">OS, DBMS, DSA &amp; more</p>
                 <span className="mt-3 inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
-                  Free / Low Cost
+                  Free to Borrow
                 </span>
               </div>
 
@@ -122,8 +122,8 @@ export default function LandingPage() {
                 </div>
                 <p className="mt-3 text-sm font-bold text-slate-900">Calculators &amp; Kits</p>
                 <p className="mt-1 text-xs text-slate-500">CASIO fx-991ES, lab gear</p>
-                <span className="mt-3 inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-                  ₹50 / week
+                <span className="mt-3 inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                  Free to Share
                 </span>
               </div>
             </div>

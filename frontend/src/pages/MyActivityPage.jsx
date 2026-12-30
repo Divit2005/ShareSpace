@@ -327,8 +327,7 @@ export default function MyActivityPage() {
                     <div>
                       <p className="text-base font-semibold text-slate-900">{item.itemName}</p>
                       <p className="mt-0.5 text-xs text-slate-500">
-                        {item.category} •{' '}
-                        {item.lendingType === 'FREE' ? 'Free' : `₹${item.price}/week`}
+                        {item.category} • Free
                       </p>
                     </div>
                   </div>

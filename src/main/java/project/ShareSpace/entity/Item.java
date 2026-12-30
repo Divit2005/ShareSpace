@@ -39,13 +39,6 @@ public class Item {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private LendingType lendingType;
-
-    // Optional: used when lendingType == PAID (e.g. ₹50/week)
-    private BigDecimal price;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
     @Builder.Default
     private ItemStatus status = ItemStatus.AVAILABLE;
 }

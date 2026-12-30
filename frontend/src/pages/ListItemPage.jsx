@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ImagePlus, CheckCircle2, X } from 'lucide-react';
+import { ImagePlus, X } from 'lucide-react';
 import axiosClient from '../api/axiosClient';
 import { useAuth } from '../context/AuthContext';
 
@@ -19,8 +19,6 @@ export default function ListItemPage() {
   const [form, setForm] = useState({
     itemName: '',
     category: 'BOOKS',
-    lendingType: 'FREE',
-    price: '',
   });
 
   const [selectedFile, setSelectedFile] = useState(null);
@@ -71,23 +69,12 @@ export default function ListItemPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-
-    if (form.lendingType === 'PAID' && (!form.price || Number(form.price) <= 0)) {
-      setError('Please enter a weekly lending fee greater than ₹0.');
-      return;
-    }
-
     setSubmitting(true);
     try {
       const formData = new FormData();
       formData.append('itemName', form.itemName.trim());
       formData.append('ownerId', String(user.userId));
       formData.append('category', form.category);
-      formData.append('lendingType', form.lendingType);
-      formData.append(
-        'price',
-        form.lendingType === 'PAID' ? String(Number(form.price)) : '0'
-      );
       formData.append('status', 'AVAILABLE');
 
       if (selectedFile) {
@@ -224,57 +211,6 @@ export default function ListItemPage() {
                 </option>
               ))}
             </select>
-          </div>
-
-          <div>
-            <label className="mb-2 block text-xs font-semibold text-slate-700">
-              Lending Fee *
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setForm({ ...form, lendingType: 'FREE', price: '' })}
-                className={`flex items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-semibold transition cursor-pointer ${
-                  form.lendingType === 'FREE'
-                    ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                    : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                {form.lendingType === 'FREE' && <CheckCircle2 className="h-4 w-4" />}
-                Free
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setForm({ ...form, lendingType: 'PAID' })}
-                className={`flex items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-semibold transition cursor-pointer ${
-                  form.lendingType === 'PAID'
-                    ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                    : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                {form.lendingType === 'PAID' && <CheckCircle2 className="h-4 w-4" />}
-                Paid (₹ / week)
-              </button>
-            </div>
-
-            {form.lendingType === 'PAID' && (
-              <div className="mt-3">
-                <label className="mb-1 block text-xs font-medium text-slate-600">
-                  Weekly Fee (₹)
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  step="1"
-                  required
-                  value={form.price}
-                  onChange={(e) => setForm({ ...form, price: e.target.value })}
-                  placeholder="e.g. 50"
-                  className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
-                />
-              </div>
-            )}
           </div>
 
           <button

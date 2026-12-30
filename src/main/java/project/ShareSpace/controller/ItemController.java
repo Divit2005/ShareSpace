@@ -31,13 +31,11 @@ public class ItemController {
             @RequestParam String itemName,
             @RequestParam Long ownerId,
             @RequestParam ItemCategory category,
-            @RequestParam LendingType lendingType,
-            @RequestParam(required = false) BigDecimal price,
             @RequestParam(required = false) ItemStatus status,
             @RequestParam(required = false) MultipartFile image
     ) throws IOException {
         ItemResponse created = itemService.createItem(
-                itemName, ownerId, category, lendingType, price, status, image
+                itemName, ownerId, category, status, image
         );
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
